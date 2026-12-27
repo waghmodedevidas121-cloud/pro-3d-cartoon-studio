@@ -1,0 +1,20 @@
+{
+  "name": "pro-3d-cartoon-studio-engine",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Pro 3D Cartoon Studio (P3CS v4 Extended) deterministic Three.js animation engine",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "audit": "node cartoon.mjs audit",
+    "stills": "node cartoon.mjs stills",
+    "render": "node cartoon.mjs render",
+    "render-fast": "node cartoon.mjs render-fast",
+    "sfx": "python3 sounds/generate_sfx.py"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

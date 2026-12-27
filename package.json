@@ -1,0 +1,19 @@
+{
+  "name": "pro-3d-cartoon-studio",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Pro 3D Cartoon Studio (P3CS v4 Extended) — Pure-Code 3D Cartoon Animation Studio",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "setup": "cd engine && npm install && python3 sounds/generate_sfx.py",
+    "audit": "cd engine && node cartoon.mjs audit clips/fsq_part1_v2_master.js",
+    "render:demo": "cd engine && node cartoon.mjs render clips/demo_10s.js",
+    "render:fsq": "cd engine && node cartoon.mjs render-fast clips/fsq_part1_v2_master.js"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

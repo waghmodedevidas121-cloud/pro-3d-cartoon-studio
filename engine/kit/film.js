@@ -216,9 +216,6 @@ export async function bootClip(clip) {
             }
           }
         }
-        // Rear driving hand (R = arms[1], shoulder at x=-SHOULDER.x) & Front guide hand (L = arms[0], shoulder at x=+SHOULDER.x)
-        // Align both hands along the warrior's right-front plane (x_local ~ -0.16) so pFront - pRear aims straight forward (+Z)
-        // with zero chest clipping and full spear-tip visibility through walk, guard_up, jab windup, and lunge peak.
         const actK = Math.max(windK, lungeK);
         if (actK > 0.01) {
           p.twist *= mix(1.0, 0.22, actK);
@@ -229,7 +226,6 @@ export async function bootClip(clip) {
         const frontZ = mix(0.32,  mix(0.24,  0.46, lungeK), actK) + guardK * 0.02;
         const frontY = mix(-0.09, mix(-0.04, 0.02, lungeK), actK) + guardK * 0.07;
         const R = p.arms[1], L = p.arms[0];
-        // Keep rear hand clearly outside right torso flank (x_local ~ -0.28) so shaft never clips adult_stout chest
         R.to.set(-0.08, rearY, rearZ);
         R.pole.set(-0.78, -0.45, -0.42).normalize();
         R.aim.set(0.0, 0.12, 0.99).normalize();
@@ -418,7 +414,7 @@ export async function bootClip(clip) {
         if (pt.z > 1) behind = true;
         const px = (pt.x + 1) * 0.5 * W, py = (1 - pt.y) * 0.5 * H;
         if (px < minX) minX = px; if (px > maxX) maxX = px;
-        if (py < minY) minY = px; if (py > maxY) maxY = py;
+        if (py < minY) minY = py; if (py > maxY) maxY = py;
       }
       const offScreen = maxX <= 0 || minX >= W || maxY <= 0 || minY >= H || behind;
       boxes.push({
@@ -431,9 +427,55 @@ export async function bootClip(clip) {
     return { t, width: W, height: H, characters: boxes };
   }
 
+  function getSocDebug() {
+    const cam = director.cam;
+    const boxes = [];
+    const positions = [];
+    const box3 = new THREE.Box3();
+    const corners = Array.from({ length: 8 }, () => new THREE.Vector3());
+
+    for (const a of actors) {
+      if (!a.ch.root.visible) continue;
+      positions.push({
+        id: a.id,
+        x: Number(a.lastPos.x.toFixed(3)),
+        y: Number(a.lastPos.y.toFixed(3)),
+        z: Number(a.lastPos.z.toFixed(3)),
+      });
+      box3.setFromObject(a.ch.root);
+      if (box3.isEmpty()) continue;
+      const mn = box3.min, mx = box3.max;
+      corners[0].set(mn.x, mn.y, mn.z); corners[1].set(mx.x, mn.y, mn.z);
+      corners[2].set(mn.x, mx.y, mn.z); corners[3].set(mx.x, mx.y, mn.z);
+      corners[4].set(mn.x, mn.y, mx.z); corners[5].set(mx.x, mn.y, mx.z);
+      corners[6].set(mn.x, mx.y, mx.z); corners[7].set(mx.x, mx.y, mx.z);
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity, behind = false;
+      for (const pt of corners) {
+        pt.project(cam);
+        if (pt.z > 1) behind = true;
+        const px = (pt.x + 1) * 0.5 * W, py = (1 - pt.y) * 0.5 * H;
+        if (px < minX) minX = px; if (px > maxX) maxX = px;
+        if (py < minY) minY = py; if (py > maxY) maxY = py;
+      }
+      const offScreen = maxX <= 0 || minX >= W || maxY <= 0 || minY >= H || behind;
+      boxes.push({
+        id: a.id,
+        x: Math.round(minX),
+        y: Math.round(minY),
+        w: Math.round(maxX - minX),
+        h: Math.round(maxY - minY),
+        offScreen,
+        clipped: !offScreen && (minX < 0 || maxX > W || minY < 0 || maxY > H),
+      });
+    }
+    return { width: W, height: H, boxes, positions };
+  }
+
   renderAt(0);
   window.renderAt = renderAt;
   window.getQAFrame = getQAFrame;
+  window.__socDebug = getSocDebug;
   window.getAudioEvents = () => audioEvents;
   window.__CLIP_META__ = {
     width: W, height: H, fps, seconds,

@@ -47,9 +47,11 @@ def mix_soc_audio(root_dir: Path, events: list, duration: float, out_wav: Path):
     sounds_dir = root_dir / "sounds"
     valid = []
     for ev in events:
-        mp3 = sounds_dir / f"{ev['cue']}.mp3"
-        if mp3.exists():
-            valid.append((mp3, max(0.0, float(ev["at"])), float(ev.get("gain", 0.65)), bool(ev.get("loop", False))))
+        snd = sounds_dir / f"{ev['cue']}.mp3"
+        if not snd.exists():
+            snd = sounds_dir / f"{ev['cue']}.wav"
+        if snd.exists():
+            valid.append((snd, max(0.0, float(ev["at"])), float(ev.get("gain", 0.65)), bool(ev.get("loop", False))))
     if not valid:
         return None
 
