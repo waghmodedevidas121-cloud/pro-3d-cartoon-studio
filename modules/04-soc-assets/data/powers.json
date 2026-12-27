@@ -1,0 +1,128 @@
+{
+  "note": "Power choreography extracted by reading the original JOBS map in game/game.js (class Zu). Times are seconds of job time (the 't' counter of each job), read from the code's own conditions. This is reference data - the lab does not play these yet.",
+  "hud": {
+    "fen": {
+      "q": ["Tick Shot", "A bolt of time. It hurts, and she moves in slow motion for a while."],
+      "e": ["Skip", "He is gone, and a blink later he kicks from behind her."],
+      "r": ["Still Minute", "Everything stops, only Fen can move. All your hits land at once when time goes on."]
+    },
+    "boone": {
+      "q": ["Rock Throw", "He tears a rock out of the floor and throws it."],
+      "e": ["Bull Rush", "Shoulder first across the pit. Even better near a wall."],
+      "r": ["Pit Quake", "He jumps and breaks the whole floor. She cannot block it."]
+    },
+    "sable": {
+      "note": "Sable has no HUD block (AI only). JOBS keys: sablefire, sablepillar, sablebeam, sableflare, sablepower."
+    }
+  },
+  "hudMessages": {
+    "scoreboardSay": ["SUNOFCODE", "<NAME> VS SABLE", "FIGHT!", "STILL MINUTE", "PIT QUAKE", "SHE IS ANGRY NOW", "K.O."],
+    "note": ["PERFECT BLOCK", "GUARD BROKEN", "NICE DODGE", "WALL SLAM", "<n> HITS AT ONCE"]
+  },
+  "jobs": {
+    "fenq": {
+      "title": "Tick Shot", "who": "fen", "total": 0.42,
+      "clip": { "name": "throw", "rate": 1.55, "fade": 0.06 },
+      "events": [
+        { "t": 0.194, "when": "0.3/1.55", "do": "spawn time bolt from right hand toward foe chest: speed 14 m/s, radius 0.28, col time, dmg 11 (medium), slow 2.8 s, turn 2.4, push 2.4; fx.star(time, hand, .5, .14); sound fireball (rate 1.5)" }
+      ],
+      "sounds": ["ignite (rate 1.6, v .5)", "fireball"]
+    },
+    "fene": {
+      "title": "Skip", "who": "fen",
+      "clip": { "name": "dash", "fade": 0.03 },
+      "events": [
+        { "t": 0.0, "do": "ghost burst: 34 glow time particles around bones [0,1,1,2,2,2,3,4,5,6,9,10,11,12]; sound vanish" },
+        { "t": 0.09, "do": "vanish (character hidden)" },
+        { "t": 0.24, "do": "teleport to foe (spinkick@fen reach 1.378 m), reappear; ring kind 2 (clock) at new position radius 0.95 life 0.5 spin 1.5 k 0.9; sound appear; then strike spinkick rate 1.7, dmg 19 (heavy), push 6; scarf sim reset" },
+        { "t": 0.8, "when": "~0.24 + 0.95/1.7", "do": "spinkick ends" }
+      ],
+      "sounds": ["vanish", "appear", "kick"]
+    },
+    "fenr": {
+      "title": "Still Minute", "who": "fen", "total": 0.62,
+      "clip": { "name": "still", "rate": 1.1, "fade": 0.08 },
+      "events": [
+        { "t": 0.0, "do": "ring kind 2 at self radius 1.7 life 0.8 spin 2.2; scoreboard say 'STILL MINUTE' (time); slow-mo 0.3 s at 0.5x; sound charge" },
+        { "t": 0.345, "when": "0.38/1.1", "do": "world freeze 4.6 s (only Fen moves; foes/shots frozen); fx.star at hands time 1.5 / .24; ring kind 0 time radius 11 life 0.8 k 1.2; screen wave (60, 2200, 120); flash 0.65; shake 0.5; sound clang (rate .6) + shockwave; audio muffle; release: 3+ hits resolve at once, slow-mo 0.55 s at 0.35x, flash 0.5, shake 0.8, note '<n> HITS AT ONCE'" }
+      ],
+      "sounds": ["charge", "clang", "shockwave", "ding (resume)"]
+    },
+    "booneq": {
+      "title": "Rock Throw", "who": "boone", "total": 0.814,
+      "clip": { "name": "rock", "rate": 1.45, "fade": 0.08 },
+      "events": [
+        { "t": 0.207, "when": "0.3/1.45", "do": "tear rock from floor 0.7 m ahead: fx.debris 9 rocks (size .09), dust 9; sound crack; shake 0.22; big rock grows in hands (scale .1 -> .42 over t 0.207..0.345)" },
+        { "t": 0.586, "when": "0.85/1.45", "do": "throw rock from hand toward foe: speed 15 + lob, gravity 7.2, radius 0.42, dmg 20 (heavy), col gold, push 8.5; sound whoosh (rate .7)" }
+      ],
+      "sounds": ["crack", "whoosh", "explosion (on impact)", "slam (on impact)"]
+    },
+    "boonee": {
+      "title": "Bull Rush", "who": "boone",
+      "clip": { "name": "rush", "rate": 1.0, "fade": 0.1, "note": "upper-body layer, hold lower body" },
+      "events": [
+        { "t": 0.0, "do": "dust 12 behind; sound dash (rate .7) + powerup (rate 1.8); moving up to 9.5 m/s (ramp 0.12 s), auto-steers to foe, gold sparks behind (60/s from bones 1-4), camera shake 1.4/s" },
+        { "t": "on contact", "do": "dmg 17 (heavy, gold, through guard), push 13; sound slam; ring kind 0 gold radius 3 life 0.45; scar gold 1.35; clip switches to slam from 0.36 (rate 1.2)" },
+        { "t": 0.95, "do": "if no hit / ring edge: stop with skid sound" },
+        { "t": "hit + 0.34", "do": "job ends" }
+      ],
+      "sounds": ["dash", "powerup", "slam", "skid"]
+    },
+    "booner": {
+      "title": "Pit Quake", "who": "boone",
+      "clip": { "name": "quake", "rate": 1.12, "fade": 0.08, "impact": "slamAt = landing frame found from root Y apex (BS helper) / 1.12" },
+      "events": [
+        { "t": 0.0, "do": "scoreboard say 'PIT QUAKE' (gold); slow-mo 0.35 s at 0.45x; ring kind 0 gold radius 2 life 0.5; sound powerup" },
+        { "t": "clip landing (impact)", "do": "quake front travels 11 m/s to 14 m (dmg 36 unblockable, gold); shake 1.0; hit-stop 0.14 s; flash 0.55; ring kind 0 gold radius 9 life 0.85 k 1.4; scar gold 3.2 (life 14 s); star gold 1.7 / .25; screen wave (60, 1700, 110); dust 34; debris 20 rocks (speed 6, size .16); 42 spikes erupt in 5 rings (radius 1.35..6.75 m, 6..14 per ring, size .34-.62, ring delay c/11 s); sounds slam + explosion" },
+        { "t": "impact + 0.62", "do": "job ends" }
+      ],
+      "sounds": ["powerup", "slam", "explosion"]
+    },
+    "sablefire": {
+      "title": "Sable Fire (AI)", "who": "sable",
+      "clip": { "name": "throw", "rate": 1.35, "fade": 0.08 },
+      "events": [
+        { "t": 0.222, "when": "0.3/1.35", "do": "fireball from right hand toward (led) foe: speed 9.5 m/s, radius 0.24, dmg 7 (medium), col blue, push 3; fan option = 3-way spread (-0.3, 0, +0.3 rad); fx.star blue .5 / .14; sound fireball; repeats per count" },
+        { "t": 0.46, "when": "0.62/1.35", "do": "next throw if count left, else end" }
+      ],
+      "sounds": ["fireball", "explosion (impact)"]
+    },
+    "sablepillar": {
+      "title": "Fire Pillar (AI)", "who": "sable", "total": 1.15,
+      "clip": { "name": "raise", "rate": 1.1, "fade": 0.1 },
+      "events": [
+        { "t": 0.42, "do": "place trap at foe predicted position: radius 1.05, wait 0.95 s; telegraph ring kind 1 blue radius 1.05 for the wait; sound ignite; then +0.24 s per extra trap (default 3) along foe path; sound charge" },
+        { "t": "after wait", "do": "trap eruption: 130 flames/s for 0.55 s inside radius; ring kind 0 blue radius r*1.7 life 0.4; scar blue r*1.25; debris 5; shake 0.22; dmg 9 (up) if inside r + 0.1, dodge window r + 1.3; sound explosion" }
+      ],
+      "sounds": ["charge", "ignite", "explosion"]
+    },
+    "sablebeam": {
+      "title": "Fire Beam (AI)", "who": "sable",
+      "clip": { "name": "blast", "fade": 0.12, "impact": "blastAt = release('blast', bone 8, 0.6 s, 2 s) = fastest forward hand frame" },
+      "events": [
+        { "t": 0.0, "do": "charge until blastAt: sparks spiral into hands (70/s) + flame in hands; sound charge" },
+        { "t": "blastAt", "do": "beam starts: length 0.85 s, max 14 m; 230 flames/s along the ray, glow at hand, impact flame at end (1-2 bursts); hit tick every 0.17 s (dmg 5, blue, push 3.4); shake 1.6/s; sound beam; fx.star blue at hands 1.1 / .2; screen wave 26" },
+        { "t": "max(blastAt + 0.95, 2.1)", "do": "job ends" }
+      ],
+      "sounds": ["charge", "beam", "punch2"]
+    },
+    "sableflare": {
+      "title": "Flare (AI)", "who": "sable", "total": 0.72,
+      "clip": { "name": "powerup", "from": 0.55, "fade": 0.08 },
+      "events": [
+        { "t": 0.0, "do": "telegraph ring kind 1 blue radius 2.5 life 0.4; sound ignite; flames around bones [0,1,1,5,6] for 0.4 s (70/s)" },
+        { "t": 0.4, "do": "burst blue 1.05 at torso; ring kind 0 blue radius 3 life 0.45 k 1.2; scar blue 1.7; screen wave 26; shake 0.45; sound explosion (rate 1.2); dmg 6 (medium) within 2.55 m, push 9" }
+      ],
+      "sounds": ["ignite", "explosion"]
+    },
+    "sablepower": {
+      "title": "Hot form / 'SHE IS ANGRY NOW' (AI)", "who": "sable", "total": 1.65,
+      "clip": { "name": "powerup", "fade": 0.12 },
+      "events": [
+        { "t": 0.0, "do": "scoreboard say 'SHE IS ANGRY NOW' (blue); slow-mo 0.35 s at 0.5x; sound powerup; flames around bones [0,1,2,5,6,11,12] (60/s) for 0.95 s" },
+        { "t": 0.95, "do": "hot = 1 (Sable hot face rows + fire); burst blue 1.5 at torso; ring kind 0 blue radius 6 life 0.7 k 1.3; scar blue 2.4 (life 14 s); screen wave (50, 1900, 90); shake 0.8; flash 0.4; sound explosion + shockwave; dmg 5 within 4 m, push 9" }
+      ],
+      "sounds": ["powerup", "explosion", "shockwave"]
+    }
+  }
+}

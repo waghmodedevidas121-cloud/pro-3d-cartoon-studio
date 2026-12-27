@@ -1,0 +1,1361 @@
+{
+  "generated": "2026-12-23",
+  "source": "SOC/game/{pit,fen,boone,sable,sounds}.js (original SOC data bundles)",
+  "characters": {
+    "fen": {
+      "height": 1.934,
+      "verts": 20712,
+      "paletteCount": 16,
+      "face": {
+        "map": "textures/fen-face.webp",
+        "tiles": [
+          "ready",
+          "blink",
+          "shout",
+          "hurt",
+          "out",
+          "happy",
+          "talk",
+          "calm"
+        ],
+        "hot": false,
+        "rows": 2
+      },
+      "coat": null,
+      "stats": {
+        "name": "Fen",
+        "hp": 104,
+        "run": 4.7,
+        "body": 0.34,
+        "aura": "time",
+        "dash": 7.6,
+        "flip": 3.1,
+        "combo": [
+          {
+            "c": "jab",
+            "dmg": 6,
+            "rate": 1.5,
+            "pow": "light"
+          },
+          {
+            "c": "punch",
+            "dmg": 7,
+            "rate": 1.45,
+            "pow": "light"
+          },
+          {
+            "c": "hook",
+            "dmg": 8,
+            "rate": 1.4,
+            "pow": "medium"
+          },
+          {
+            "c": "spinkick",
+            "dmg": 13,
+            "rate": 1.35,
+            "pow": "heavy"
+          }
+        ],
+        "dive": {
+          "c": "kick",
+          "dmg": 12,
+          "rate": 1.35,
+          "pow": "medium"
+        },
+        "cd": {
+          "q": 4,
+          "e": 6.5
+        }
+      },
+      "clipCount": 24,
+      "totalFrames": 637,
+      "totalDuration": 20.56,
+      "clips": [
+        {
+          "name": "idle",
+          "frames": 62,
+          "len": 2.0268,
+          "fps": 30.1,
+          "loop": true,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "run",
+          "frames": 12,
+          "len": 0.413,
+          "fps": 26.63,
+          "loop": true,
+          "cycle": 1.474,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": 3.569
+        },
+        {
+          "name": "walk",
+          "frames": 29,
+          "len": 0.9756,
+          "fps": 28.7,
+          "loop": true,
+          "cycle": 1,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": 1.025
+        },
+        {
+          "name": "dash",
+          "frames": 13,
+          "len": 0.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "back",
+          "frames": 13,
+          "len": 0.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "flip",
+          "frames": 34,
+          "len": 1.11,
+          "fps": 29.73,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": [
+            0.19,
+            0.81
+          ],
+          "strideSpeed": null
+        },
+        {
+          "name": "backflip",
+          "frames": 34,
+          "len": 1.11,
+          "fps": 29.73,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": [
+            0.19,
+            0.81
+          ],
+          "strideSpeed": null
+        },
+        {
+          "name": "jab",
+          "frames": 15,
+          "len": 0.48,
+          "fps": 29.17,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.17,
+          "reach": 0.825,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "punch",
+          "frames": 23,
+          "len": 0.72,
+          "fps": 30.56,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.25,
+          "reach": 0.869,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "hook",
+          "frames": 23,
+          "len": 0.72,
+          "fps": 30.56,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.26,
+          "reach": 0.715,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "uppercut",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.3,
+          "reach": 0.638,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "kick",
+          "frames": 25,
+          "len": 0.8,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.3,
+          "reach": 0.794,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "spinkick",
+          "frames": 30,
+          "len": 0.95,
+          "fps": 30.53,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.46,
+          "reach": 0.794,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "flinch",
+          "frames": 15,
+          "len": 0.46,
+          "fps": 30.43,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "hurt",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "fall",
+          "frames": 30,
+          "len": 0.97,
+          "fps": 29.9,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "launch",
+          "frames": 39,
+          "len": 1.27,
+          "fps": 29.92,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "getup",
+          "frames": 32,
+          "len": 1.05,
+          "fps": 29.52,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "down",
+          "frames": 4,
+          "len": 0.1,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "block",
+          "frames": 16,
+          "len": 0.5,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "blockhit",
+          "frames": 16,
+          "len": 0.5,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "still",
+          "frames": 30,
+          "len": 0.95,
+          "fps": 30.53,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "throw",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "win",
+          "frames": 64,
+          "len": 2.1,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        }
+      ]
+    },
+    "boone": {
+      "height": 2.427,
+      "verts": 39787,
+      "paletteCount": 16,
+      "face": {
+        "map": "textures/boone-face.webp",
+        "tiles": [
+          "ready",
+          "blink",
+          "shout",
+          "hurt",
+          "out",
+          "happy",
+          "talk",
+          "calm"
+        ],
+        "hot": false,
+        "rows": 2
+      },
+      "coat": null,
+      "stats": {
+        "name": "Boone",
+        "hp": 134,
+        "run": 4.3,
+        "body": 0.44,
+        "aura": "gold",
+        "dash": 7,
+        "flip": 2.9,
+        "combo": [
+          {
+            "c": "jab",
+            "dmg": 7,
+            "rate": 1.35,
+            "pow": "light"
+          },
+          {
+            "c": "punch",
+            "dmg": 9,
+            "rate": 1.25,
+            "pow": "light"
+          },
+          {
+            "c": "hook",
+            "dmg": 10,
+            "rate": 1.25,
+            "pow": "medium"
+          },
+          {
+            "c": "uppercut",
+            "dmg": 15,
+            "rate": 1.2,
+            "pow": "up"
+          }
+        ],
+        "dive": {
+          "c": "slam",
+          "dmg": 15,
+          "rate": 1.3,
+          "pow": "heavy"
+        },
+        "cd": {
+          "q": 5,
+          "e": 7
+        }
+      },
+      "clipCount": 25,
+      "totalFrames": 713,
+      "totalDuration": 23.07,
+      "clips": [
+        {
+          "name": "idle",
+          "frames": 62,
+          "len": 2.0268,
+          "fps": 30.1,
+          "loop": true,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "run",
+          "frames": 26,
+          "len": 0.8583,
+          "fps": 29.13,
+          "loop": true,
+          "cycle": 4.667,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": 5.437
+        },
+        {
+          "name": "walk",
+          "frames": 29,
+          "len": 0.9756,
+          "fps": 28.7,
+          "loop": true,
+          "cycle": 2,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": 2.05
+        },
+        {
+          "name": "dash",
+          "frames": 13,
+          "len": 0.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "back",
+          "frames": 13,
+          "len": 0.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "flip",
+          "frames": 34,
+          "len": 1.11,
+          "fps": 29.73,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": [
+            0.19,
+            0.81
+          ],
+          "strideSpeed": null
+        },
+        {
+          "name": "backflip",
+          "frames": 34,
+          "len": 1.11,
+          "fps": 29.73,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": [
+            0.19,
+            0.81
+          ],
+          "strideSpeed": null
+        },
+        {
+          "name": "jab",
+          "frames": 15,
+          "len": 0.48,
+          "fps": 29.17,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.17,
+          "reach": 1.388,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "punch",
+          "frames": 23,
+          "len": 0.72,
+          "fps": 30.56,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.25,
+          "reach": 1.467,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "hook",
+          "frames": 23,
+          "len": 0.72,
+          "fps": 30.56,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.26,
+          "reach": 1.19,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "uppercut",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.3,
+          "reach": 1.051,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "kick",
+          "frames": 25,
+          "len": 0.8,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.3,
+          "reach": 1.466,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "slam",
+          "frames": 28,
+          "len": 0.9,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.36,
+          "reach": 1.15,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "flinch",
+          "frames": 15,
+          "len": 0.46,
+          "fps": 30.43,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "hurt",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "fall",
+          "frames": 30,
+          "len": 0.97,
+          "fps": 29.9,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "launch",
+          "frames": 39,
+          "len": 1.27,
+          "fps": 29.92,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "getup",
+          "frames": 32,
+          "len": 1.05,
+          "fps": 29.52,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "down",
+          "frames": 4,
+          "len": 0.1,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "block",
+          "frames": 16,
+          "len": 0.5,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "blockhit",
+          "frames": 16,
+          "len": 0.5,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "rock",
+          "frames": 41,
+          "len": 1.35,
+          "fps": 29.63,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "rush",
+          "frames": 13,
+          "len": 0.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "quake",
+          "frames": 57,
+          "len": 1.87,
+          "fps": 29.95,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "win",
+          "frames": 73,
+          "len": 2.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        }
+      ]
+    },
+    "sable": {
+      "height": 2.154,
+      "verts": 43199,
+      "paletteCount": 19,
+      "face": {
+        "map": "textures/sable-face.webp",
+        "tiles": [
+          "ready",
+          "blink",
+          "shout",
+          "hurt",
+          "out",
+          "happy",
+          "talk",
+          "calm"
+        ],
+        "hot": true,
+        "rows": 4
+      },
+      "coat": {
+        "color": "#b8432f",
+        "line": 2.6,
+        "scale": [
+          0.94,
+          1.4,
+          0.94
+        ]
+      },
+      "stats": {
+        "name": "Sable",
+        "hp": 330,
+        "run": 4.2,
+        "body": 0.34,
+        "aura": "blue",
+        "dash": 7.4,
+        "flip": 3,
+        "combo": [],
+        "cd": {}
+      },
+      "clipCount": 30,
+      "totalFrames": 882,
+      "totalDuration": 28.53,
+      "clips": [
+        {
+          "name": "idle",
+          "frames": 62,
+          "len": 2.0268,
+          "fps": 30.1,
+          "loop": true,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "run",
+          "frames": 23,
+          "len": 0.7697,
+          "fps": 28.58,
+          "loop": true,
+          "cycle": 4,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": 5.197
+        },
+        {
+          "name": "walk",
+          "frames": 29,
+          "len": 0.9756,
+          "fps": 28.7,
+          "loop": true,
+          "cycle": 1.778,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": 1.822
+        },
+        {
+          "name": "dash",
+          "frames": 13,
+          "len": 0.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "back",
+          "frames": 13,
+          "len": 0.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "flip",
+          "frames": 34,
+          "len": 1.11,
+          "fps": 29.73,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": [
+            0.19,
+            0.81
+          ],
+          "strideSpeed": null
+        },
+        {
+          "name": "backflip",
+          "frames": 34,
+          "len": 1.11,
+          "fps": 29.73,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": [
+            0.19,
+            0.81
+          ],
+          "strideSpeed": null
+        },
+        {
+          "name": "jab@fen",
+          "frames": 15,
+          "len": 0.48,
+          "fps": 29.17,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.17,
+          "reach": 1.369,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "punch@fen",
+          "frames": 23,
+          "len": 0.72,
+          "fps": 30.56,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.25,
+          "reach": 1.437,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "hook@fen",
+          "frames": 23,
+          "len": 0.72,
+          "fps": 30.56,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.26,
+          "reach": 1.199,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "uppercut@fen",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.3,
+          "reach": 1.08,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "spinkick@fen",
+          "frames": 30,
+          "len": 0.95,
+          "fps": 30.53,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.46,
+          "reach": 1.378,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "jab@boone",
+          "frames": 15,
+          "len": 0.48,
+          "fps": 29.17,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.17,
+          "reach": 1.229,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "punch@boone",
+          "frames": 23,
+          "len": 0.72,
+          "fps": 30.56,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.25,
+          "reach": 1.297,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "hook@boone",
+          "frames": 23,
+          "len": 0.72,
+          "fps": 30.56,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.26,
+          "reach": 1.059,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "uppercut@boone",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.3,
+          "reach": 0.94,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "spinkick@boone",
+          "frames": 30,
+          "len": 0.95,
+          "fps": 30.53,
+          "loop": false,
+          "cycle": null,
+          "hit": 0.46,
+          "reach": 1.404,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "flinch",
+          "frames": 15,
+          "len": 0.46,
+          "fps": 30.43,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "hurt",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "fall",
+          "frames": 30,
+          "len": 0.97,
+          "fps": 29.9,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "launch",
+          "frames": 39,
+          "len": 1.27,
+          "fps": 29.92,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "getup",
+          "frames": 32,
+          "len": 1.05,
+          "fps": 29.52,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "down",
+          "frames": 4,
+          "len": 0.1,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "block",
+          "frames": 16,
+          "len": 0.5,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "blockhit",
+          "frames": 16,
+          "len": 0.5,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "throw",
+          "frames": 26,
+          "len": 0.85,
+          "fps": 29.41,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "blast",
+          "frames": 71,
+          "len": 2.35,
+          "fps": 29.79,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "raise",
+          "frames": 40,
+          "len": 1.3,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "powerup",
+          "frames": 52,
+          "len": 1.7,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        },
+        {
+          "name": "win",
+          "frames": 73,
+          "len": 2.4,
+          "fps": 30,
+          "loop": false,
+          "cycle": null,
+          "hit": null,
+          "reach": null,
+          "air": null,
+          "strideSpeed": null
+        }
+      ]
+    }
+  },
+  "pit": {
+    "textures": [
+      {
+        "file": "textures/pit-floor.webp",
+        "source": "pit.floor",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 187004
+      },
+      {
+        "file": "textures/pit-wall.webp",
+        "source": "pit.wall",
+        "width": 8192,
+        "height": 1024,
+        "bytes": 105426
+      },
+      {
+        "file": "textures/pit-crowd.webp",
+        "source": "pit.crowd",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 287516
+      }
+    ],
+    "people": 32,
+    "crowdCols": 8,
+    "crowdRows": 8
+  },
+  "sounds": {
+    "step": {
+      "file": "sounds/step.mp3",
+      "bytes": 4746
+    },
+    "whoosh": {
+      "file": "sounds/whoosh.mp3",
+      "bytes": 5791
+    },
+    "dash": {
+      "file": "sounds/dash.mp3",
+      "bytes": 6313
+    },
+    "punch1": {
+      "file": "sounds/punch1.mp3",
+      "bytes": 6313
+    },
+    "punch2": {
+      "file": "sounds/punch2.mp3",
+      "bytes": 7097
+    },
+    "kick": {
+      "file": "sounds/kick.mp3",
+      "bytes": 7097
+    },
+    "block": {
+      "file": "sounds/block.mp3",
+      "bytes": 5791
+    },
+    "fall": {
+      "file": "sounds/fall.mp3",
+      "bytes": 8142
+    },
+    "land": {
+      "file": "sounds/land.mp3",
+      "bytes": 6313
+    },
+    "slam": {
+      "file": "sounds/slam.mp3",
+      "bytes": 18069
+    },
+    "crack": {
+      "file": "sounds/crack.mp3",
+      "bytes": 9187
+    },
+    "explosion": {
+      "file": "sounds/explosion.mp3",
+      "bytes": 19113
+    },
+    "charge": {
+      "file": "sounds/charge.mp3",
+      "bytes": 11277
+    },
+    "beam": {
+      "file": "sounds/beam.mp3",
+      "bytes": 17285
+    },
+    "fireball": {
+      "file": "sounds/fireball.mp3",
+      "bytes": 8142
+    },
+    "powerup": {
+      "file": "sounds/powerup.mp3",
+      "bytes": 23293
+    },
+    "ignite": {
+      "file": "sounds/ignite.mp3",
+      "bytes": 9187
+    },
+    "vanish": {
+      "file": "sounds/vanish.mp3",
+      "bytes": 5269
+    },
+    "appear": {
+      "file": "sounds/appear.mp3",
+      "bytes": 5269
+    },
+    "shockwave": {
+      "file": "sounds/shockwave.mp3",
+      "bytes": 10232
+    },
+    "shing": {
+      "file": "sounds/shing.mp3",
+      "bytes": 6313
+    },
+    "tick": {
+      "file": "sounds/tick.mp3",
+      "bytes": 2395
+    },
+    "clang": {
+      "file": "sounds/clang.mp3",
+      "bytes": 11277
+    },
+    "cheer": {
+      "file": "sounds/cheer.mp3",
+      "bytes": 27211
+    },
+    "gasp": {
+      "file": "sounds/gasp.mp3",
+      "bytes": 11277
+    },
+    "skid": {
+      "file": "sounds/skid.mp3",
+      "bytes": 6313
+    },
+    "click": {
+      "file": "sounds/click.mp3",
+      "bytes": 2134
+    },
+    "pillar": {
+      "file": "sounds/pillar.mp3",
+      "bytes": 17285
+    },
+    "ding": {
+      "file": "sounds/ding.mp3",
+      "bytes": 13105
+    },
+    "fail": {
+      "file": "sounds/fail.mp3",
+      "bytes": 20158
+    },
+    "crowd": {
+      "file": "sounds/crowd.mp3",
+      "bytes": 72558
+    },
+    "_total": {
+      "count": 31,
+      "bytes": 383952
+    }
+  },
+  "textures": [
+    {
+      "file": "textures/pit-floor.webp",
+      "source": "pit.floor",
+      "width": 4096,
+      "height": 4096,
+      "bytes": 187004
+    },
+    {
+      "file": "textures/pit-wall.webp",
+      "source": "pit.wall",
+      "width": 8192,
+      "height": 1024,
+      "bytes": 105426
+    },
+    {
+      "file": "textures/pit-crowd.webp",
+      "source": "pit.crowd",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 287516
+    },
+    {
+      "file": "textures/fen-face.webp",
+      "source": "fen.face.map",
+      "width": 2048,
+      "height": 1024,
+      "bytes": 30864
+    },
+    {
+      "file": "textures/boone-face.webp",
+      "source": "boone.face.map",
+      "width": 2048,
+      "height": 1024,
+      "bytes": 50664
+    },
+    {
+      "file": "textures/sable-face.webp",
+      "source": "sable.face.map",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 119110
+    }
+  ]
+}
