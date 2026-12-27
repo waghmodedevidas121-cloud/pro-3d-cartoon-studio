@@ -1,0 +1,1 @@
+varying float vD, k; ${Xi} void main(){ float r = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, r) * k * step(vD, behindMe()); gl_FragColor = vec4(vec3(0.85, 0.82, 1.0) * a * 0.5, 0.0); }

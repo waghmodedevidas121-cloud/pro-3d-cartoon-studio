@@ -1,0 +1,5 @@
+{ vec3 N = normalize(normal), E = normalize(vViewPosition), S = normalize((viewMatrix * vec4(uSun, 0.0)).xyz), up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), H = normalize(S + E); float u = dot(N, up), h = dot(N, H), f = 1.0 - max(dot(N, E), 0.0), head = step(1.5, vKind), skin = step(0.5, vKind) - head;
+    c *= mix(vec3(0.70, 0.68, 0.80), vec3(1.05), smoothstep(-0.9, 0.75, u)); c *= mix(0.74, 1.0, smoothstep(-0.1, 0.95, vW.y)); // round bodies: darker below, darker near the floor
+    float sheen = mix(smoothstep(0.86, 0.985, h) * 0.13, smoothstep(0.80, 0.99, h) * 0.10, skin); sheen = mix(sheen, smoothstep(0.93, 0.955, h) * 0.26 + smoothstep(0.7, 1.0, h) * 0.08, head); c += sheen * (c * 1.4 + vec3(0.35, 0.36, 0.42)) * lit;
+    float cool = smoothstep(0.46, 0.62, f) * smoothstep(0.02, 0.42, dot(N, normalize(vec3(0.82, 0.42, -0.30)))), warm = smoothstep(0.52, 0.70, f) * smoothstep(0.10, 0.5, dot(N, normalize(vec3(-0.86, 0.16, -0.35))));
+    c += cool * (1.0 - 0.6 * skin) * (c * 0.9 + vec3(0.16, 0.24, 0.42)) + warm * (c * 0.6 + vec3(0.30, 0.115, 0.02)); }

@@ -1,0 +1,1 @@
+varying float vD; void main(){ v = uv; vec4 m = modelViewMatrix * vec4(position, 1.0); n = normalize(mat3(modelViewMatrix) * normal); e = normalize(-m.xyz); vD = -m.z; gl_Position = projectionMatrix * m; }
