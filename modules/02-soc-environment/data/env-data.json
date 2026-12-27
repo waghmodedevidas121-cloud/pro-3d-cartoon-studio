@@ -1,0 +1,440 @@
+{
+  "note": "SOC environment parameters, extracted from original game/game.js (Hu arena, Ki toon material, renderer) + game/pit.js. Linear RGB values are as in code.",
+  "scale": {
+    "pitGroupScale": 1.25,
+    "wallRadius": 10.5,
+    "playableRadius": 9,
+    "wallHeight": 3.375,
+    "outerGroundRadius": 57.5,
+    "setBoundsWorld": {
+      "xz": 57.5,
+      "yMin": -0.21,
+      "yMax": 13.95
+    }
+  },
+  "scene": {
+    "solid": "main scene with fog",
+    "light": "additive overlay pass: crowd + 4 cones + 420 motes",
+    "clearColor": "#090c28"
+  },
+  "fog": {
+    "color": "#141a44",
+    "near": 15,
+    "far": 58
+  },
+  "sky": {
+    "geometry": "SphereGeometry(100,24,12)",
+    "side": "BackSide",
+    "depthWrite": false,
+    "fog": false,
+    "renderOrder": -10,
+    "horizon": [
+      0.0045,
+      0.006,
+      0.034
+    ],
+    "zenith": [
+      0.0014,
+      0.002,
+      0.011
+    ],
+    "mix": "smoothstep(0, 0.5, normalize(position).y)"
+  },
+  "lights": {
+    "sun": {
+      "type": "DirectionalLight",
+      "colorLinear": [
+        0.92,
+        0.85,
+        0.76
+      ],
+      "intensity": "PI (3.14159)",
+      "dir": [
+        -1.4,
+        5.4,
+        2.6
+      ],
+      "dirNormalized": [
+        -0.2275,
+        0.8775,
+        0.4225
+      ],
+      "elevationDeg": 61.3,
+      "azimuthDeg": -28.3,
+      "shadow": {
+        "map": 4096,
+        "lowQualityMap": 1024,
+        "ortho": 6.4,
+        "near": 1,
+        "far": 26,
+        "bias": -0.0008,
+        "normalBias": 0.02,
+        "radius": 2.2
+      },
+      "follow": "sun.position = focus + sunDir*14 ; sun.target = focus"
+    },
+    "ambient": {
+      "type": "AmbientLight",
+      "colorLinear": [
+        0.15,
+        0.145,
+        0.34
+      ],
+      "intensity": "PI (3.14159)"
+    },
+    "fires": [
+      {
+        "index": 0,
+        "who": "Sable hand",
+        "color": "#3f9dff",
+        "intensity": "0..2.2 normal / 5 hot / 16 beam",
+        "distance": 7,
+        "decay": 1.6,
+        "flicker": "0.85+0.15*sin(31t)+0.1*sin(47t)"
+      },
+      {
+        "index": 1,
+        "who": "player aura",
+        "color": "#7ff6ff Fen / #ffb340 Boone",
+        "intensity": "0..4*a",
+        "distance": 7,
+        "decay": 1.6
+      },
+      {
+        "index": 2,
+        "who": "VFX lit",
+        "color": "FS[col]",
+        "intensity": "0..3.5+5.5*k",
+        "distance": 7,
+        "decay": 1.6,
+        "note": "position pushed 0.55 m toward camera, y clamped >= 0.5"
+      }
+    ],
+    "mood": {
+      "uniform": "uMood",
+      "target": "1 when Sable hot && phase===\"fight\"",
+      "speed": 1.6,
+      "effect": "floor + wall: mix(c, c*vec3(0.72,0.9,1.25), uMood*0.7)"
+    }
+  },
+  "noise": {
+    "uniform": "uNoise",
+    "texture": "256x256 RGBA value noise",
+    "seed": 7,
+    "lcg": "t = t*16807 % 2147483647",
+    "interpolate": "smoothstep"
+  },
+  "floor": {
+    "geometry": "CircleGeometry(8.4, 96) rotated -PI/2",
+    "radiusLocal": 8.4,
+    "radiusWorld": 10.5,
+    "texture": "pit-floor.webp 4096x4096",
+    "aniso": 16,
+    "stage": "floor",
+    "receiveShadow": true,
+    "inMirror": false
+  },
+  "wall": {
+    "geometry": "CylinderGeometry(8.4, 8.4, 2.7, 120, 1, true)",
+    "y": 1.35,
+    "radiusWorld": 10.5,
+    "heightLocal": 2.7,
+    "heightWorld": 3.375,
+    "texture": "pit-wall.webp 8192x1024 repeat, repeat.x = -1",
+    "aniso": 16,
+    "side": "BackSide",
+    "stage": "wall",
+    "receiveShadow": true,
+    "inMirror": true,
+    "neonStrip": {
+      "h": 0.752,
+      "yWorld": 2.538,
+      "colorLinear": [
+        2.3,
+        0.78,
+        0.13
+      ],
+      "glow": "vec3(0.55,0.17,0.025)*exp(-|h-0.752|*9)*0.55"
+    }
+  },
+  "outerGround": {
+    "geometry": "CircleGeometry(46, 48) rotated -PI/2",
+    "yLocal": -0.03,
+    "yWorld": -0.0375,
+    "radiusWorld": 57.5,
+    "color": "#4a4f7c",
+    "stage": "set",
+    "inMirror": false
+  },
+  "set": {
+    "verts": 18372,
+    "tris": 32272,
+    "attrs": "pos Float32, nor Int8 normalized, col Uint8 (sRGB->linear), kind=0",
+    "material": "Ki stage:\"set\" DoubleSide vertexColors",
+    "frustumCulled": false,
+    "inMirror": true
+  },
+  "setInk": {
+    "verts": 16504,
+    "tris": 30424,
+    "material": "sr() ink #1d1530 BackSide, line = w/40",
+    "inMirror": true
+  },
+  "crowd": {
+    "count": 943,
+    "geometry": "InstancedBufferGeometry PlaneGeometry(1,1) bottom-center pivot",
+    "atlas": "pit-crowd.webp 2048x2048, 8x8 cells = 32 people x 2 poses",
+    "people": 32,
+    "cols": 8,
+    "rows": 8,
+    "height": "1.88 * who.z",
+    "tint": "#7076b8",
+    "warmRim": "texture*vec3(1.5,0.5,0.1)*exp(-length(vec2(at.x, |at.z|-14))*0.24)",
+    "brightness": "who.w * (0.72 + 0.4*uv.y)",
+    "blend": "alpha normal, alpha channel add (Zero/One), depthTest false",
+    "hypeDefault": 0.35,
+    "hypeLerp": "dt*2.5",
+    "timeSpeed": "dt*(0.8+hype)",
+    "sparkle": "threshold 1 - 0.0016 - hype^2*0.006, flash vec3(5.0,5.4,6.4)*f^2",
+    "jumpFraction": "hype*0.9",
+    "jumpHeight": "0.22*hype*|sin|",
+    "sway": "0.03*(0.4+hype)",
+    "mirrorFlip": "50%",
+    "inMirror": false,
+    "scene": "light"
+  },
+  "motes": {
+    "count": 420,
+    "radiusMax": 9.5,
+    "yRange": [
+      0.1,
+      5.6
+    ],
+    "colorLinear": [
+      0.85,
+      0.82,
+      1
+    ],
+    "brightness": "a*0.5 additive",
+    "twinkle": "0.25+0.75*sin^3(uT*(0.6+s)+s*60)",
+    "pool": "smoothstep(8.5, 2.0, |p.xz-uFocus.xz|)",
+    "sizePx": "clamp((2+2.6s)*uRes.y/1080*5/max(vD,0.5), 1.2, 9.0)",
+    "inMirror": false,
+    "scene": "light",
+    "renderOrder": 4
+  },
+  "spotlights": {
+    "note": "fake - no THREE lights; additive cones + HDR lamp spheres",
+    "colorLinear": [
+      0.42,
+      0.52,
+      1
+    ],
+    "lampColorLinear": [
+      2.3,
+      2.4,
+      2.7
+    ],
+    "lampRadius": 0.4,
+    "coneTopRadius": 0.42,
+    "coneBottomRadius": 3.1,
+    "coneSegments": 40,
+    "coneRenderOrder": 3,
+    "inMirror": false,
+    "lamps": [
+      {
+        "local": [
+          -6.2,
+          9.7,
+          -6.5
+        ],
+        "world": [
+          -7.75,
+          12.125,
+          -8.125
+        ],
+        "aimLocal": [
+          -1,
+          0,
+          -0.2
+        ]
+      },
+      {
+        "local": [
+          6.2,
+          9.7,
+          -6.5
+        ],
+        "world": [
+          7.75,
+          12.125,
+          -8.125
+        ],
+        "aimLocal": [
+          1,
+          0,
+          -0.2
+        ]
+      },
+      {
+        "local": [
+          -2.2,
+          9.7,
+          -8.5
+        ],
+        "world": [
+          -2.75,
+          12.125,
+          -10.625
+        ],
+        "aimLocal": [
+          0.4,
+          0,
+          -1.4
+        ]
+      },
+      {
+        "local": [
+          2.4,
+          9.7,
+          -8.5
+        ],
+        "world": [
+          3,
+          12.125,
+          -10.625
+        ],
+        "aimLocal": [
+          -0.4,
+          0,
+          -1.4
+        ]
+      }
+    ],
+    "shader": "f=pow(|dot(N,E)|,1.7); k=pow(v.y,1.35)*0.15+0.016; d=0.7+0.6*noise(v*..+uT)"
+  },
+  "scoreboard": {
+    "count": 2,
+    "localPos": [
+      0,
+      6.2,
+      11.6
+    ],
+    "worldPos": [
+      0,
+      7.75,
+      14.5
+    ],
+    "zSigns": [
+      -1,
+      1
+    ],
+    "box": "BoxGeometry(6.6, 2.75, 0.4)",
+    "boxColor": "#14163a",
+    "screen": "PlaneGeometry(6.2, 2.5) at local z=0.21",
+    "screenColorScale": 1.7,
+    "fog": false,
+    "canvas": [
+      2048,
+      840
+    ],
+    "bg": "#080920",
+    "font": "italic 800 Kanit, \"Arial Black\"",
+    "maxPx": 210,
+    "minPx": 40,
+    "shrinkStep": 6,
+    "maxWidth": "0.9*half",
+    "fill": "#ffa24a",
+    "shadowColor": "#ff7a14",
+    "shadowBlur": 34,
+    "subtitle": {
+      "mainPx": 170,
+      "mainY": 0.42,
+      "subPx": 64,
+      "subY": 0.8,
+      "font": "700 Figtree, \"Segoe UI\"",
+      "color": "#8fb4ff"
+    },
+    "scanline": "every 9 px, 3 px bar rgba(8,9,32,0.32)",
+    "defaultText": "SUNOFCODE",
+    "messages": [
+      [
+        "SUNOFCODE",
+        ""
+      ],
+      [
+        "<NAME> VS SABLE",
+        ""
+      ],
+      [
+        "FIGHT!",
+        "go"
+      ],
+      [
+        "STILL MINUTE",
+        "time"
+      ],
+      [
+        "PIT QUAKE",
+        "gold"
+      ],
+      [
+        "SHE IS ANGRY NOW",
+        "blue"
+      ],
+      [
+        "K.O.",
+        "ko"
+      ]
+    ],
+    "inMirror": false
+  },
+  "toon": {
+    "threshold": 0.555,
+    "glossyThreshold": 0.45,
+    "edge": "smoothstep(e - w*0.5, e + w*0.9, d), w = max(0.012, fwidth(d))",
+    "plainThresholdEdge": "0.012/0.555",
+    "characterEmissive": [
+      0.17,
+      0.09,
+      0.11
+    ],
+    "mirrorDiscardY": 0.035,
+    "pool": "around=length(vW.xz-uFocus.xz*0.75); pool=smoothstep(9.6,2.2,around)*0.86+0.14*smoothstep(5.9,5.5,around)"
+  },
+  "mirror": {
+    "targets": "m (half-ish res, depth), m2 (blur copy, mipmaps)",
+    "uRefl": "m2.texture",
+    "uReflK": 1,
+    "fresnel": "F = 0.10 + 0.72*pow(1-ndv, 2.6)",
+    "gloss": "0.45 + 0.55*smoothstep(0.28, 0.62, n1*0.6 + n2*0.4)",
+    "maxMix": 0.7,
+    "jitter": 0.006,
+    "taps": 3,
+    "lod": [
+      1.6,
+      2.2
+    ],
+    "notInMirror": [
+      "floor",
+      "outer ground",
+      "crowd",
+      "4 cones",
+      "420 motes",
+      "2 scoreboards"
+    ]
+  },
+  "post": {
+    "chain": [
+      "scene HDR (a)",
+      "AO mSSAO -> mSoft",
+      "mLines ink edges (depth/normal + AO)",
+      "additive light pass (b)",
+      "bloom chain g -> g2",
+      "mEdge final"
+    ],
+    "ao": "half-res + soft blur",
+    "bloomLevels": 6,
+    "bloomKept": 5
+  }
+}
